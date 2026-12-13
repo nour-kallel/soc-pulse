@@ -1,1 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --color-soc-bg: #0b1120;
+  --color-soc-panel: #111827;
+  --color-soc-border: #1e293b;
+  --color-soc-accent: #6366f1;
+}
+
+body {
+  @apply bg-soc-bg text-slate-100 antialiased;
+}

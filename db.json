@@ -1,0 +1,93 @@
+{
+  "alerts": [
+    {
+      "id": "2",
+      "title": "Scan de ports sortant anormal",
+      "sourceIp": "10.0.14.28",
+      "ruleName": "INTERNAL_PORT_SCAN",
+      "severity": "HIGH",
+      "status": "NEW",
+      "riskScore": 78,
+      "detectedAt": "2026-11-21T07:40:00Z",
+      "description": "Connexion vers plus de 120 ports TCP distincts détectée depuis une station interne."
+    },
+    {
+      "id": "3",
+      "title": "Téléchargement d'archive inhabituel",
+      "sourceIp": "192.168.1.54",
+      "ruleName": "LARGE_HTTP_DOWNLOAD",
+      "severity": "MEDIUM",
+      "status": "NEW",
+      "riskScore": 52,
+      "detectedAt": "2026-11-20T19:20:00Z",
+      "description": "Transfert HTTP sortant de 1,8 Go vers un domaine externe non répertorié."
+    },
+    {
+      "id": "5",
+      "title": "Exécution de script PowerShell encodé",
+      "sourceIp": "10.0.22.19",
+      "ruleName": "ENCODED_POWERSHELL_EXEC",
+      "severity": "CRITICAL",
+      "status": "NEW",
+      "riskScore": 91,
+      "detectedAt": "2026-11-21T11:05:00Z",
+      "description": "Lancement d'un processus powershell.exe avec argument -EncodedCommand depuis un poste utilisateur."
+    },
+    {
+      "id": "6",
+      "title": "Modification suspecte d'un groupe privilégié",
+      "sourceIp": "10.0.1.12",
+      "ruleName": "PRIVILEGED_GROUP_CHANGE",
+      "severity": "HIGH",
+      "status": "NEW",
+      "riskScore": 84,
+      "detectedAt": "2026-11-21T14:30:00Z",
+      "description": "Ajout d'un compte de service au groupe des administrateurs du domaine hors fenêtre de maintenance."
+    },
+    {
+      "id": "7",
+      "title": "Requêtes DNS vers domaine récent",
+      "sourceIp": "192.168.1.88",
+      "ruleName": "NEWLY_OBSERVED_DNS_DOMAIN",
+      "severity": "MEDIUM",
+      "status": "INVESTIGATING",
+      "riskScore": 61,
+      "detectedAt": "2026-11-21T16:10:00Z",
+      "description": "Pic de requêtes TXT/A vers un nom de domaine enregistré il y a moins de 48 heures."
+    },
+    {
+      "id": "8",
+      "title": "Connexion VPN établie en dehors des heures ouvrées",
+      "sourceIp": "172.16.5.103",
+      "ruleName": "OFF_HOURS_VPN_LOGIN",
+      "severity": "LOW",
+      "status": "NEW",
+      "riskScore": 28,
+      "detectedAt": "2026-11-21T19:45:00Z",
+      "description": "Authentification MFA valide enregistrée depuis une adresse distante en soirée."
+    },
+    {
+      "title": "hgghgg",
+      "sourceIp": "192.86.2.3",
+      "ruleName": "bhhhn",
+      "severity": "MEDIUM",
+      "riskScore": 50,
+      "description": "bcccccccccccn",
+      "status": "NEW",
+      "detectedAt": "2026-12-05T19:53:12.063Z",
+      "id": "s_Rj28LhD6Q"
+    },
+    {
+      "title": "alerte1",
+      "sourceIp": "192.168.2.4",
+      "ruleName": "LARGE_HTTP_DOWNLOAD",
+      "severity": "CRITICAL",
+      "riskScore": 50,
+      "description": "description1",
+      "status": "NEW",
+      "detectedAt": "2026-12-09T14:06:18.495Z",
+      "id": "nxp5YrFMc_Y"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

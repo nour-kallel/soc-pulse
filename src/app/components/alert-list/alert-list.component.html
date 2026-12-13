@@ -1,0 +1,54 @@
+<section class="w-full overflow-x-hidden px-4 sm:px-6 lg:px-10 py-8">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-white">Console de tri des alertes</h1>
+      <p class="text-sm text-slate-400">
+        Les alertes critiques non résolues sont mises en avant automatiquement.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par sévérité">
+      @for (item of filters; track item.value) {
+        <button
+          type="button"
+          (click)="alertService.setSeverityFilter(item.value)"
+          [class]="
+            (activeFilter$ | async) === item.value
+              ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
+              : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-soc-panel border border-soc-border text-slate-300 hover:bg-slate-800'
+          "
+        >
+          {{ item.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (error$ | async; as errorMsg) {
+    <div class="mb-6 p-4 rounded-xl bg-rose-950/70 border border-rose-700 text-rose-200 text-sm">
+      {{ errorMsg }}
+    </div>
+  }
+
+  @if (filteredAlerts$ | async; as alerts) { 
+    @if (alerts.length === 0) {
+      <div
+        class="bg-soc-panel border border-dashed border-slate-700 rounded-xl p-10 text-center text-slate-400"
+      >
+        Aucune alerte trouvée pour ce niveau de sévérité.
+      </div>
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
+        @for (alert of alerts; track alert.id) {
+          <app-alert-card
+            class="min-w-0"
+            [alert]="alert" 
+            (statusChanged)="onStatusChanged($event)"
+            (resolveClicked)="onResolveAlert($event)"
+            (deleteClicked)="onDeleteAlert($event)"
+          />
+        }
+      </div>
+    }
+  }
+</section>
